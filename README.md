@@ -1,1 +1,0 @@
-# Bezpalko_DataProtaction2026
