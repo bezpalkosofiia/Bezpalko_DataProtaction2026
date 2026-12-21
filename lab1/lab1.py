@@ -3,13 +3,11 @@ from PIL import Image
 
 
 def lfsr_stream(seed: int, n_bits: int = 16, taps=(16, 14, 13, 11)):
-    """Максимально-періодичний LFSR (Фібоначчі), повертає генератор псевдовипадкових чисел."""
     state = seed & ((1 << n_bits) - 1)
     if state == 0:
-        state = 0xACE1  # LFSR не може бути нульовим
+        state = 0xACE1  
     mask = (1 << n_bits) - 1
     while True:
-        # Обчислюємо біт зворотного зв'язку (1-based taps -> 0-based зсув)
         fb = 0
         for t in taps:
             fb ^= (state >> (t - 1)) & 1
@@ -43,7 +41,6 @@ def encrypt_image(img_path: str, out_path: str, seed: int, rows: int = 12, cols:
     n = len(blocks)
 
     rng = lfsr_stream(seed)
-    # Детермінований Fisher-Yates на базі LFSR (гарантує бієкцію)
     perm = list(range(n))
     for i in range(n - 1, 0, -1):
         j = next(rng) % (i + 1)
@@ -66,7 +63,6 @@ def decrypt_image(enc_path: str, out_path: str, seed: int, rows: int = 12, cols:
         j = next(rng) % (i + 1)
         perm[i], perm[j] = perm[j], perm[i]
 
-    # Зворотна перестановка
     inv_perm = [0] * n
     for i, p in enumerate(perm):
         inv_perm[p] = i
