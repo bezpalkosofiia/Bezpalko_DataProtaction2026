@@ -9,7 +9,7 @@ def encrypt_aes_ctr(plaintext: bytes, key: bytes, nonce: bytes | None = None) ->
         raise ValueError("Ключ AES має бути 16, 24 або 32 байти (AES-128/192/256).")
 
     if nonce is None:
-        nonce = os.urandom(16)  # 128-бітний початковий лічильник/nonce
+        nonce = os.urandom(16)  
 
     cipher = Cipher(algorithms.AES(key), modes.CTR(nonce))
     encryptor = cipher.encryptor()
@@ -25,12 +25,12 @@ def decrypt_aes_ctr(ciphertext: bytes, key: bytes, nonce: bytes) -> bytes:
 
 
 if __name__ == "__main__":
-    # Для демонстрації беремо фіксовані ключ і nonce; у проді генеруємо випадково
+
     key = bytes.fromhex(
         "9fbdc64fadc1f39d5e537fbb92968510"
         "9fbdc64fadc1f39d5e537fbb92968510"
-    )  # 32 байти (AES-256)
-    nonce = bytes.fromhex("d7c9c5af7fd1e89e83be8c9aac7ed000")  # 16 байтів
+    ) 
+    nonce = bytes.fromhex("d7c9c5af7fd1e89e83be8c9aac7ed000")  
 
     message = "Hello, AES in CTR mode!".encode("utf-8")
     used_nonce, ciphertext = encrypt_aes_ctr(message, key, nonce)
